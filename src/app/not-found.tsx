@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound() { return <main className="track-page"><div className="card empty-state" style={{ maxWidth: 480, margin: "18vh auto" }}><h3>That page is not in this demo</h3><p>Return to the workspace or open public shipment tracking.</p><div className="heading-actions" style={{ justifyContent: "center" }}><Link className="btn btn-primary" href="/login">Open demo login</Link><Link className="btn btn-secondary" href="/track">Track goods</Link></div></div></main>; }
