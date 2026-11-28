@@ -8,12 +8,14 @@ import { useAppStore } from "@/store/useAppStore";
 import { shortDate } from "@/lib/format";
 import { StatusPill } from "@/components/StatusPill";
 
+const normalizeReference = (reference: string) => reference.trim().toUpperCase().replace(/-(\d+)$/, (_, digits: string) => `-${digits.replace(/^0+(?=\d)/, "")}`);
+
 export default function TrackPage() {
   const data = useAppStore((state) => state.data);
   const hydrated = useAppStore((state) => state.hydrated);
   const [query, setQuery] = useState("");
   const [searched, setSearched] = useState("");
-  const goods = searched ? data.goods.find((item) => item.reference.toLowerCase() === searched.trim().toLowerCase()) : undefined;
+  const goods = searched ? data.goods.find((item) => normalizeReference(item.reference) === normalizeReference(searched)) : undefined;
   const customer = goods ? data.customers.find((item) => item.id === goods.customerId) : undefined;
   const shipment = goods ? data.shipments.find((item) => item.goodIds.includes(goods.id)) : undefined;
   const container = shipment ? data.containers.find((item) => item.shipmentIds.includes(shipment.id)) : undefined;

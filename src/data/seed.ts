@@ -61,7 +61,7 @@ const goods: Goods[] = Array.from({ length: 40 }, (_, index) => {
       ]
     : [{ id: `hist-${number}-1`, date: receivedAt, event: "Goods received", location: "Receiving bay", note: "Demo receiving record." }];
   return {
-    id: `good-${number}`, reference: `AWA-2026-${number}`, customerId,
+    id: `good-${number}`, reference: `AWA-2026-${String(number).padStart(4, "0")}`, customerId,
     description: descriptions[index % descriptions.length], quantity: 1 + (index % 12),
     condition: index % 7 === 0 ? "Needs review" : index % 4 === 0 ? "Fragile" : "Good",
     receivedAt, notes: `Sample goods record from ${origins[index % origins.length]}.`,
